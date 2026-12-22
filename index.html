@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1220">
+  <meta name="description" content="PAYTRACK AI helps businesses manage customers, invoices and payments.">
+  <title>PAYTRACK AI — Business payments, under control</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <a class="brand" href="#"><span class="brand-mark">P</span><span>PAYTRACK <b>AI</b></span></a>
+      <div class="workspace"><span class="eyebrow">WORKSPACE</span><strong id="businessName">My business</strong></div>
+      <nav>
+        <button class="nav-link active" data-view="overview">◫ <span>Overview</span></button>
+        <button class="nav-link" data-view="invoices">▤ <span>Invoices</span></button>
+        <button class="nav-link" data-view="customers">♙ <span>Customers</span></button>
+        <button class="nav-link" data-view="payments">↗ <span>Payments</span></button>
+        <button class="nav-link" data-view="assistant">✦ <span>AI assistant</span></button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="plan-card"><span class="eyebrow">YOUR PLAN</span><strong id="currentPlan">Free plan</strong><small id="aiPoints">5 AI points remaining</small><small>Upgrade options coming soon</small></div>
+        <button id="logoutBtn" class="quiet-btn">↪ Sign out</button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <button id="menuBtn" class="icon-btn mobile-only" aria-label="Open menu">☰</button>
+        <div><span class="eyebrow">BUSINESS FINANCE</span><h1 id="pageTitle">Overview</h1></div>
+        <div class="top-actions"><span class="status-dot"></span><span class="muted">Workspace secure</span><div class="avatar" id="avatar">PT</div></div>
+      </header>
+
+      <section id="authView" class="auth-wrap">
+        <div class="auth-card">
+          <div class="brand large"><span class="brand-mark">P</span><span>PAYTRACK <b>AI</b></span></div>
+          <h2>Take control of getting paid.</h2>
+          <p class="muted">Sign in or create your business workspace.</p>
+          <form id="authForm">
+            <label>Email address<input id="email" type="email" autocomplete="email" required placeholder="you@company.com"></label>
+            <label>Password<input id="password" type="password" autocomplete="current-password" minlength="8" required placeholder="At least 8 characters"></label>
+            <button class="primary full" id="authSubmit" type="submit">Sign in</button>
+          </form>
+          <button class="text-btn" id="toggleAuth">New here? Create an account</button>
+          <p class="tiny muted">By continuing, you agree to use PAYTRACK AI responsibly. Configure your privacy policy and terms before public launch.</p>
+          <p id="authMessage" class="message" role="status"></p>
+        </div>
+      </section>
+
+      <section id="appView" class="hidden">
+        <section class="welcome-row"><div><h2 id="welcomeTitle">Good to see you.</h2><p class="muted">Here is your business payment snapshot.</p></div><button class="primary" id="newInvoiceBtn">＋ New invoice</button></section>
+        <section id="overviewPanel" class="panel">
+          <div class="stats-grid">
+            <article class="stat-card"><span>Total invoiced</span><strong id="totalInvoiced">$0.00</strong><small>All recorded invoices</small></article>
+            <article class="stat-card"><span>Payments received</span><strong id="totalPaid">$0.00</strong><small>Recorded payments</small></article>
+            <article class="stat-card"><span>Outstanding</span><strong id="totalOutstanding">$0.00</strong><small>Amount still due</small></article>
+            <article class="stat-card"><span>Customers</span><strong id="customerCount">0</strong><small>In this workspace</small></article>
+          </div>
+          <div class="content-card"><div class="section-heading"><div><h3>Recent invoices</h3><p class="muted">Your latest billing activity</p></div><button class="text-btn" data-goto="invoices">View all →</button></div><div id="recentInvoices" class="table-wrap"><p class="empty">Sign in to load your invoices.</p></div></div>
+        </section>
+
+        <section id="invoicesPanel" class="panel hidden">
+          <div class="section-heading"><div><h2>Invoices</h2><p class="muted">Create and track customer invoices.</p></div><button class="primary" id="invoiceAddBtn">＋ New invoice</button></div>
+          <div class="content-card"><div id="invoiceList" class="table-wrap"></div></div>
+        </section>
+
+        <section id="customersPanel" class="panel hidden">
+          <div class="section-heading"><div><h2>Customers</h2><p class="muted">Keep customer records in one place.</p></div><button class="primary" id="customerAddBtn">＋ Add customer</button></div>
+          <div class="content-card"><div id="customerList" class="table-wrap"></div></div>
+        </section>
+
+        <section id="paymentsPanel" class="panel hidden">
+          <div class="section-heading"><div><h2>Payments</h2><p class="muted">Record payments received against invoices.</p></div></div>
+          <div class="content-card"><div id="paymentList" class="table-wrap"></div></div>
+        </section>
+
+        <section id="assistantPanel" class="panel hidden">
+          <div class="assistant-card">
+            <div class="ai-icon">✦</div><h2>Your business finance assistant</h2>
+            <p class="muted">Ask for help writing a polite payment reminder, explaining a finance term, or planning a follow-up. Do not submit bank credentials, card details or other highly sensitive information.</p>
+            <textarea id="aiPrompt" rows="4" placeholder="Write a friendly reminder for an invoice that is 7 days overdue..."></textarea>
+            <button class="primary" id="askAiBtn">Generate with AI · 1 point</button><p class="tiny muted" id="aiUsageNote">Each AI request uses 1 point.</p>
+            <div id="aiAnswer" class="ai-answer hidden" aria-live="polite"></div>
+          </div>
+        </section>
+      </section>
+      <footer>PAYTRACK AI <span>•</span> Built for better business cash flow</footer>
+    </main>
+  </div>
+
+  <dialog id="customerDialog" class="modal">
+    <form id="customerForm" method="dialog">
+      <div class="modal-head"><div><span class="eyebrow">CUSTOMER RECORD</span><h2>Add customer</h2></div><button type="button" class="icon-btn" data-close="customerDialog">×</button></div>
+      <label>Customer or company name<input id="customerName" required maxlength="120"></label>
+      <label>Email<input id="customerEmail" type="email" maxlength="254"></label>
+      <label>Phone<input id="customerPhone" maxlength="40"></label>
+      <label>Notes<textarea id="customerNotes" rows="2" maxlength="1000"></textarea></label>
+      <button class="primary full" type="submit">Save customer</button><p class="message" id="customerMessage"></p>
+    </form>
+  </dialog>
+
+  <dialog id="invoiceDialog" class="modal">
+    <form id="invoiceForm" method="dialog">
+      <div class="modal-head"><div><span class="eyebrow">BILLING</span><h2>Create invoice</h2></div><button type="button" class="icon-btn" data-close="invoiceDialog">×</button></div>
+      <label>Customer<select id="invoiceCustomer" required><option value="">Choose a customer</option></select></label>
+      <label>Invoice number<input id="invoiceNumber" required maxlength="40"></label>
+      <div class="form-grid"><label>Issue date<input id="issueDate" type="date" required></label><label>Due date<input id="dueDate" type="date" required></label></div>
+      <label>Description<input id="invoiceDescription" required maxlength="180" placeholder="Website design services"></label>
+      <div class="form-grid"><label>Currency<select id="invoiceCurrency"><option>USD</option><option>NGN</option><option>GBP</option><option>EUR</option><option>CAD</option><option>AUD</option></select></label><label>Amount<input id="invoiceAmount" type="number" min="0.01" step="0.01" required></label></div>
+      <button class="primary full" type="submit">Create invoice</button><p class="message" id="invoiceMessage"></p>
+    </form>
+  </dialog>
+
+  <dialog id="paymentDialog" class="modal">
+    <form id="paymentForm" method="dialog">
+      <div class="modal-head"><div><span class="eyebrow">PAYMENT RECORD</span><h2>Record payment</h2></div><button type="button" class="icon-btn" data-close="paymentDialog">×</button></div>
+      <label>Invoice<select id="paymentInvoice" required><option value="">Choose an invoice</option></select></label>
+      <label>Amount received<input id="paymentAmount" type="number" min="0.01" step="0.01" required></label>
+      <label>Payment date<input id="paymentDate" type="date" required></label>
+      <label>Method<select id="paymentMethod"><option value="bank_transfer">Bank transfer</option><option value="cash">Cash</option><option value="card">Card</option><option value="other">Other</option></select></label>
+      <button class="primary full" type="submit">Save payment</button><p class="message" id="paymentMessage"></p>
+    </form>
+  </dialog>
+  <script src="frontend.js"></script>
+</body>
+</html>
