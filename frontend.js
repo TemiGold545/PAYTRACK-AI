@@ -1,7 +1,7 @@
 /* PAYTRACK AI frontend. Replace the two Supabase placeholders before use. */
-const SUPABASE_URL = "YOUR_SUPABASE_URL";
-const SUPABASE_ANON_KEY = "YOUR_SUPABASE_ANON_KEY";
-const API_BASE = "http://localhost:8000"; // Replace with deployed Render API URL.
+const SUPABASE_URL = "https://mviitpwsplrobjzzetsd.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_k63zHR9HhNdTQ1CFYIq2KA__KVSeY-f";
+const API_BASE = "https://paytrack-ai-qbqd.onrender.com"; //.
 const configured = !SUPABASE_URL.includes("YOUR_") && !SUPABASE_ANON_KEY.includes("YOUR_");
 const db = configured ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
 let session = null, businessId = null, business = null, customers = [], invoices = [], payments = [], signupMode = false, aiUsage = null;
