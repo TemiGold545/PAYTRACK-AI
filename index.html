@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -76,6 +75,7 @@
             <p>Current plan: <strong id="currentPlan">Free plan</strong></p>
             <p id="aiPoints">5 AI points remaining</p>
             <p id="aiUsageNote"></p>
+            <p id="subscriptionStatus">Current subscription: Free plan.</p>
 
             <button type="button" data-goto="plans">Upgrade your plan</button>
           </div>
@@ -160,72 +160,22 @@
         <section id="plansPanel" class="hidden">
           <div class="panel">
             <h2>Choose Your PAYTRACK AI Plan</h2>
-            <p>Choose a plan that suits your business.</p>
+            <p>Compare the available plans. Choosing a plan here does not start a subscription or make a payment.</p>
 
-            <div class="pricing-grid">
-
-              <article class="plan-card">
-                <h3>Free</h3>
-                <h2>$0 <small>/ month</small></h2>
-                <p>5 AI points</p>
-                <ul>
-                  <li>Basic dashboard</li>
-                  <li>Customer management</li>
-                  <li>Invoice management</li>
-                  <li>Payment tracking</li>
-                </ul>
-                <button type="button" disabled>Free Plan</button>
-              </article>
-
-              <article class="plan-card">
-                <h3>Starter</h3>
-                <h2>$9 <small>/ month</small></h2>
-                <p>50 AI points monthly</p>
-                <ul>
-                  <li>All Free features</li>
-                  <li>More AI assistance</li>
-                  <li>Business insights</li>
-                  <li>Monthly AI point renewal</li>
-                </ul>
-                <button type="button" class="upgrade-btn" data-plan="starter">
-                  Upgrade to Starter
-                </button>
-              </article>
-
-              <article class="plan-card featured">
-                <span class="popular">POPULAR</span>
-                <h3>Pro</h3>
-                <h2>$19 <small>/ month</small></h2>
-                <p>100 AI points monthly</p>
-                <ul>
-                  <li>All Starter features</li>
-                  <li>Advanced AI assistance</li>
-                  <li>Detailed business insights</li>
-                  <li>Monthly AI point renewal</li>
-                </ul>
-                <button type="button" class="upgrade-btn" data-plan="pro">
-                  Upgrade to Pro
-                </button>
-              </article>
-
-              <article class="plan-card">
-                <h3>Business</h3>
-                <h2>$39 <small>/ month</small></h2>
-                <p>1,000 AI points monthly</p>
-                <ul>
-                  <li>All Pro features</li>
-                  <li>Higher AI allowance</li>
-                  <li>Advanced business tools</li>
-                  <li>Monthly AI point renewal</li>
-                </ul>
-                <button type="button" class="upgrade-btn" data-plan="business">
-                  Upgrade to Business
-                </button>
-              </article>
-
+            <div class="billing-toggle" role="group" aria-label="Billing interval">
+              <button type="button" data-billing-interval="monthly" class="active" aria-pressed="true">Monthly</button>
+              <button type="button" data-billing-interval="annual" aria-pressed="false">Yearly</button>
             </div>
 
-            <p id="upgradeMessage" role="status"></p>
+            <div id="pricingGrid" class="pricing-grid">
+              <article class="plan-card"><h3>Loading plans...</h3><p>Please wait.</p></article>
+            </div>
+
+            <div class="panel subscription-note">
+              <h3>Subscription status</h3>
+              <p id="subscriptionStatus">Checking subscription information...</p>
+              <p id="upgradeMessage" role="status">Checkout is not connected. No payments or plan changes can be made here.</p>
+            </div>
             <button type="button" data-goto="overview">Back to Dashboard</button>
           </div>
         </section>
