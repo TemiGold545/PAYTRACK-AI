@@ -9,152 +9,305 @@
   <link rel="stylesheet" href="styles.css">
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
-
 <body>
-  <header class="app-header">
-    <div class="brand">
+
+  <!-- AUTHENTICATION -->
+  <section id="authView" class="container">
+    <div class="panel">
       <h1>PAYTRACK <span>AI</span></h1>
-      <p>Smart Business Management</p>
-    </div>
-    <nav>
-      <button id="dashboardNav">Dashboard</button>
-      <button id="upgradeNav">Upgrade Plan</button>
-      <button id="logoutBtn">Logout</button>
-    </nav>
-  </header>
-
-  <main class="container">
-
-    <section id="authSection" class="panel">
       <h2>Welcome to PAYTRACK AI</h2>
-      <p>Manage customers, invoices and payments intelligently.</p>
+      <p>Manage your customers, invoices and payments intelligently.</p>
 
       <form id="authForm">
-        <input id="authEmail" type="email" placeholder="Email address" required>
-        <input id="authPassword" type="password" placeholder="Password" required minlength="6">
-        <button type="submit" id="authSubmit">Sign In</button>
+        <input id="email" type="email" placeholder="Email address" required>
+        <input id="password" type="password" placeholder="Password" minlength="6" required>
+        <button id="authSubmit" type="submit">Sign In</button>
       </form>
 
-      <p id="authMessage"></p>
-      <button id="toggleAuth" type="button">Create an account</button>
-    </section>
+      <p id="authMessage" role="status"></p>
+      <button id="toggleAuth" type="button">New here? Create an account</button>
+    </div>
+  </section>
 
-    <section id="dashboardSection" hidden>
-      <div class="panel">
-        <h2>Dashboard</h2>
-        <p>Welcome to your business dashboard.</p>
-        <p>Current plan: <strong id="currentPlan">Free</strong></p>
-        <p>Available AI points: <strong id="aiPoints">5</strong></p>
-        <button id="dashboardUpgrade">Upgrade your plan</button>
+  <!-- MAIN APPLICATION -->
+  <div id="appView" class="hidden">
+
+    <header class="app-header">
+      <div class="brand">
+        <h1>PAYTRACK <span>AI</span></h1>
+        <p>Smart Business Management</p>
       </div>
 
-      <div class="grid">
-        <div class="panel">
-          <h3>Customers</h3>
-          <p>Manage your customers.</p>
-          <button id="customersBtn">Open Customers</button>
-        </div>
-
-        <div class="panel">
-          <h3>Invoices</h3>
-          <p>Create and manage invoices.</p>
-          <button id="invoicesBtn">Open Invoices</button>
-        </div>
-
-        <div class="panel">
-          <h3>Payments</h3>
-          <p>Track your business payments.</p>
-          <button id="paymentsBtn">Open Payments</button>
-        </div>
-
-        <div class="panel">
-          <h3>AI Assistant</h3>
-          <p>Get help managing your business.</p>
-          <button id="assistantBtn">Open AI Assistant</button>
-        </div>
+      <div>
+        <span id="avatar">PT</span>
+        <button id="menuBtn" type="button">Menu</button>
+        <button id="logoutBtn" type="button">Logout</button>
       </div>
-    </section>
+    </header>
 
-    <section id="upgradeSection" hidden>
-      <div class="panel">
-        <h2>Choose Your PAYTRACK AI Plan</h2>
-        <p>Unlock more AI points and powerful business tools.</p>
+    <div class="app-layout">
 
-        <div class="pricing-grid">
+      <!-- SIDEBAR -->
+      <aside class="sidebar">
+        <h3 id="businessName">My Business</h3>
 
-          <article class="plan-card">
-            <h3>Free</h3>
-            <h2>$0 <small>/ month</small></h2>
-            <p>5 AI points</p>
-            <ul>
-              <li>Basic dashboard</li>
-              <li>Customer management</li>
-              <li>Invoice management</li>
-              <li>Payment tracking</li>
-            </ul>
-            <button disabled>Current Free Plan</button>
-          </article>
+        <nav>
+          <button class="nav-link active" data-view="overview">Dashboard</button>
+          <button class="nav-link" data-view="invoices">Invoices</button>
+          <button class="nav-link" data-view="customers">Customers</button>
+          <button class="nav-link" data-view="payments">Payments</button>
+          <button class="nav-link" data-view="assistant">AI Assistant</button>
+          <button class="nav-link" data-view="plans">Upgrade Plan</button>
+        </nav>
+      </aside>
 
-          <article class="plan-card">
-            <h3>Starter</h3>
-            <h2>$9 <small>/ month</small></h2>
-            <p>50 AI points monthly</p>
-            <ul>
-              <li>All Free features</li>
-              <li>More AI assistance</li>
-              <li>Business insights</li>
-              <li>Monthly AI point renewal</li>
-            </ul>
-            <button class="upgrade-btn" data-plan="starter">
-              Upgrade to Starter
-            </button>
-          </article>
+      <!-- MAIN CONTENT -->
+      <main class="container">
 
-          <article class="plan-card featured">
-            <span class="popular">POPULAR</span>
-            <h3>Pro</h3>
-            <h2>$19 <small>/ month</small></h2>
-            <p>100 AI points monthly</p>
-            <ul>
-              <li>All Starter features</li>
-              <li>Advanced AI assistance</li>
-              <li>Detailed business insights</li>
-              <li>Monthly AI point renewal</li>
-            </ul>
-            <button class="upgrade-btn" data-plan="pro">
-              Upgrade to Pro
-            </button>
-          </article>
+        <h2 id="pageTitle">Overview</h2>
 
-          <article class="plan-card">
-            <h3>Business</h3>
-            <h2>$39 <small>/ month</small></h2>
-            <p>1,000 AI points monthly</p>
-            <ul>
-              <li>All Pro features</li>
-              <li>Higher AI allowance</li>
-              <li>Advanced business tools</li>
-              <li>Monthly AI point renewal</li>
-            </ul>
-            <button class="upgrade-btn" data-plan="business">
-              Upgrade to Business
-            </button>
-          </article>
+        <!-- DASHBOARD -->
+        <section id="overviewPanel">
 
-        </div>
+          <div class="panel">
+            <h2 id="welcomeTitle">Welcome back.</h2>
+            <p>Here's an overview of your business.</p>
 
-        <p id="upgradeMessage" role="status"></p>
-        <button id="backDashboard">Back to Dashboard</button>
-      </div>
-    </section>
+            <p>Current plan: <strong id="currentPlan">Free plan</strong></p>
+            <p id="aiPoints">5 AI points remaining</p>
+            <p id="aiUsageNote"></p>
 
-    <section id="featureSection" hidden class="panel">
-      <h2 id="featureTitle">PAYTRACK AI</h2>
-      <p id="featureDescription"></p>
-      <button id="featureBack">Back to Dashboard</button>
-    </section>
+            <button type="button" data-goto="plans">Upgrade your plan</button>
+          </div>
 
-  </main>
+          <div class="grid">
+            <div class="panel">
+              <h3>Total Invoiced</h3>
+              <p id="totalInvoiced">$0.00</p>
+            </div>
+
+            <div class="panel">
+              <h3>Total Paid</h3>
+              <p id="totalPaid">$0.00</p>
+            </div>
+
+            <div class="panel">
+              <h3>Outstanding</h3>
+              <p id="totalOutstanding">$0.00</p>
+            </div>
+
+            <div class="panel">
+              <h3>Customers</h3>
+              <p id="customerCount">0</p>
+            </div>
+          </div>
+
+          <div class="panel">
+            <h3>Recent Invoices</h3>
+            <div id="recentInvoices"></div>
+            <button type="button" data-goto="invoices">View All Invoices</button>
+          </div>
+
+          <div class="panel">
+            <h3>Quick Actions</h3>
+            <button id="newInvoiceBtn" type="button">Create Invoice</button>
+            <button id="customerAddBtn" type="button">Add Customer</button>
+          </div>
+
+        </section>
+
+        <!-- INVOICES -->
+        <section id="invoicesPanel" class="hidden">
+          <div class="panel">
+            <h2>Invoices</h2>
+            <button id="invoiceAddBtn" type="button">Create Invoice</button>
+            <div id="invoiceList"></div>
+          </div>
+        </section>
+
+        <!-- CUSTOMERS -->
+        <section id="customersPanel" class="hidden">
+          <div class="panel">
+            <h2>Customers</h2>
+            <button id="customerAddBtn" type="button">Add Customer</button>
+            <div id="customerList"></div>
+          </div>
+        </section>
+
+        <!-- PAYMENTS -->
+        <section id="paymentsPanel" class="hidden">
+          <div class="panel">
+            <h2>Payments</h2>
+            <div id="paymentList"></div>
+            <button id="paymentAddBtn" type="button">Record Payment</button>
+          </div>
+        </section>
+
+        <!-- AI ASSISTANT -->
+        <section id="assistantPanel" class="hidden">
+          <div class="panel">
+            <h2>PAYTRACK AI Assistant</h2>
+            <p>Ask questions and get help managing your business.</p>
+
+            <textarea id="aiPrompt" placeholder="Ask PAYTRACK AI something..."></textarea>
+            <button id="askAiBtn" type="button">Generate with AI · 1 point</button>
+
+            <div id="aiAnswer" class="hidden"></div>
+          </div>
+        </section>
+
+        <!-- SUBSCRIPTION PLANS -->
+        <section id="plansPanel" class="hidden">
+          <div class="panel">
+            <h2>Choose Your PAYTRACK AI Plan</h2>
+            <p>Choose a plan that suits your business.</p>
+
+            <div class="pricing-grid">
+
+              <article class="plan-card">
+                <h3>Free</h3>
+                <h2>$0 <small>/ month</small></h2>
+                <p>5 AI points</p>
+                <ul>
+                  <li>Basic dashboard</li>
+                  <li>Customer management</li>
+                  <li>Invoice management</li>
+                  <li>Payment tracking</li>
+                </ul>
+                <button type="button" disabled>Free Plan</button>
+              </article>
+
+              <article class="plan-card">
+                <h3>Starter</h3>
+                <h2>$9 <small>/ month</small></h2>
+                <p>50 AI points monthly</p>
+                <ul>
+                  <li>All Free features</li>
+                  <li>More AI assistance</li>
+                  <li>Business insights</li>
+                  <li>Monthly AI point renewal</li>
+                </ul>
+                <button type="button" class="upgrade-btn" data-plan="starter">
+                  Upgrade to Starter
+                </button>
+              </article>
+
+              <article class="plan-card featured">
+                <span class="popular">POPULAR</span>
+                <h3>Pro</h3>
+                <h2>$19 <small>/ month</small></h2>
+                <p>100 AI points monthly</p>
+                <ul>
+                  <li>All Starter features</li>
+                  <li>Advanced AI assistance</li>
+                  <li>Detailed business insights</li>
+                  <li>Monthly AI point renewal</li>
+                </ul>
+                <button type="button" class="upgrade-btn" data-plan="pro">
+                  Upgrade to Pro
+                </button>
+              </article>
+
+              <article class="plan-card">
+                <h3>Business</h3>
+                <h2>$39 <small>/ month</small></h2>
+                <p>1,000 AI points monthly</p>
+                <ul>
+                  <li>All Pro features</li>
+                  <li>Higher AI allowance</li>
+                  <li>Advanced business tools</li>
+                  <li>Monthly AI point renewal</li>
+                </ul>
+                <button type="button" class="upgrade-btn" data-plan="business">
+                  Upgrade to Business
+                </button>
+              </article>
+
+            </div>
+
+            <p id="upgradeMessage" role="status"></p>
+            <button type="button" data-goto="overview">Back to Dashboard</button>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- CUSTOMER DIALOG -->
+  <dialog id="customerDialog">
+    <form id="customerForm">
+      <h2>Add Customer</h2>
+      <input id="customerName" placeholder="Customer name" required>
+      <input id="customerEmail" type="email" placeholder="Email">
+      <input id="customerPhone" placeholder="Phone">
+      <textarea id="customerNotes" placeholder="Notes"></textarea>
+      <p id="customerMessage"></p>
+      <button type="submit">Save Customer</button>
+      <button type="button" data-close="customerDialog">Cancel</button>
+    </form>
+  </dialog>
+
+  <!-- INVOICE DIALOG -->
+  <dialog id="invoiceDialog">
+    <form id="invoiceForm">
+      <h2>Create Invoice</h2>
+
+      <label for="invoiceCustomer">Customer</label>
+      <select id="invoiceCustomer" required>
+        <option value="">Choose a customer</option>
+      </select>
+
+      <input id="invoiceNumber" placeholder="Invoice number" required>
+      <label for="issueDate">Issue Date</label>
+      <input id="issueDate" type="date" required>
+
+      <label for="dueDate">Due Date</label>
+      <input id="dueDate" type="date" required>
+
+      <input id="invoiceDescription" placeholder="Description">
+      <select id="invoiceCurrency">
+        <option value="USD">USD</option>
+        <option value="NGN">NGN</option>
+        <option value="GBP">GBP</option>
+        <option value="EUR">EUR</option>
+      </select>
+
+      <input id="invoiceAmount" type="number" min="0.01" step="0.01" placeholder="Amount" required>
+
+      <p id="invoiceMessage"></p>
+      <button type="submit">Save Invoice</button>
+      <button type="button" data-close="invoiceDialog">Cancel</button>
+    </form>
+  </dialog>
+
+  <!-- PAYMENT DIALOG -->
+  <dialog id="paymentDialog">
+    <form id="paymentForm">
+      <h2>Record Payment</h2>
+
+      <label for="paymentInvoice">Invoice</label>
+      <select id="paymentInvoice" required>
+        <option value="">Choose an invoice</option>
+      </select>
+
+      <input id="paymentAmount" type="number" min="0.01" step="0.01" placeholder="Amount" required>
+
+      <select id="paymentMethod" required>
+        <option value="bank_transfer">Bank Transfer</option>
+        <option value="cash">Cash</option>
+        <option value="card">Card</option>
+        <option value="other">Other</option>
+      </select>
+
+      <label for="paymentDate">Payment Date</label>
+      <input id="paymentDate" type="date" required>
+
+      <p id="paymentMessage"></p>
+      <button type="submit">Save Payment</button>
+      <button type="button" data-close="paymentDialog">Cancel</button>
+    </form>
+  </dialog>
 
   <footer>
     <p>© 2026 PAYTRACK AI. All rights reserved.</p>
